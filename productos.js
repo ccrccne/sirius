@@ -19,7 +19,7 @@ const PAISES = {
     bandera: "🇪🇨",
     moneda: "USD",
     // TU WhatsApp (tú atiendes Ecuador), sin + ni espacios. Ej: 593991234567
-    whatsapp: "593XXXXXXXXX",
+    whatsapp: "593967803025",
     envio: 0,                       // 0 = envío gratis (ya está incluido en el precio)
     entrega: "2 a 4 días hábiles",
     transportadoras: "Servientrega",
