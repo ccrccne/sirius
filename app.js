@@ -645,33 +645,31 @@ paginas["admin"] = async (partes, q) => {
     const dig = o.celular.replace(/\D/g, ""), wa = PAISES[o.pais]?.whatsapp || "593";
     const codigo = o.pais === "co" ? "57" : wa.slice(0, wa.length - 9);
     const tel = dig.length <= 10 ? codigo + dig.replace(/^0/, "") : dig;
-    const msgs = {
-      confirmar: `Hola ${o.nombre.split(" ")[0]} 👋 Te escribimos de ${TIENDA.nombre} por tu pedido ${o.numero}:\n${(o.items || []).map(i => `• ${i.cantidad} x ${i.nombre}`).join("\n")}\nTotal a pagar al recibir: ${dinero(o.total, o.pais)}\n📍 ${o.direccion}, ${o.ciudad}\n¿Nos confirmas que los datos están bien para despacharlo? ✨`,
-      enviado: `¡Hola ${o.nombre.split(" ")[0]}! 🚚 Tu pedido ${o.numero} ya salió${o.transportadora ? " con " + o.transportadora : ""}.${o.guia ? " Tu número de guía es " + o.guia + "." : ""} Recuerda tener listo ${dinero(o.total, o.pais)} en efectivo para el repartidor.`,
-      entregado: `¡Hola ${o.nombre.split(" ")[0]}! Esperamos que te encante tu pedido ✨ Si puedes, déjanos tu opinión en tu cuenta de ${TIENDA.nombre} o mándanos una foto 💖`,
-    };
     const dropi = [`${o.nombre}`, `${o.celular}`, `${o.region} - ${o.ciudad}`, `${o.direccion}`, o.referencia ? `Ref: ${o.referencia}` : "", "", ...(o.items || []).map(i => `${i.cantidad} x ${i.nombre} (ID Dropi ${i.dropi || "-"}) a ${dinero(i.precio, o.pais)}`), `Total a cobrar: ${dinero(o.total, o.pais)}`].filter((x, i) => x !== "" || i === 5).join("\n");
-    window._dropi = dropi;
+    window._dropi = dropi; window._ped = { id: o.id, tel, o };
+    const pasoN = { pendiente: 1, confirmado: 2, enviado: 4, entregado: 5, cancelado: 0 }[o.estado];
+    const paso = (n, titulo, texto, boton, clase = "azul") => `<div class="tarjeta lista paso-admin${pasoN === n ? " actual" : pasoN > n ? " hecho" : ""}">
+      <b style="color:var(--tinta)">${pasoN > n ? "✅" : n + "."} ${titulo}</b><small style="color:var(--suave)">${texto}</small>${pasoN === n ? boton.replace("CLASE", clase) : ""}</div>`;
     return marcoAdmin("pedidos", `<a class="enlace" href="#/admin">← Todos los pedidos</a>
       <div class="dos-col" style="margin-top:1rem">
+        <div class="lista">
+          ${o.estado === "cancelado" ? `<div class="tarjeta"><b>Pedido cancelado.</b></div>` : o.estado === "entregado" ? `<div class="exito">🎉 ¡Pedido terminado! Ya está entregado.</div>` : ""}
+          ${paso(1, "Confirmar con el cliente", "Se abre WhatsApp con el mensaje listo. Envíalo y espera que te responda que sí.", `<button class="btn wa" onclick="pasoPedido('confirmar')">Confirmar por WhatsApp</button>`)}
+          ${paso(2, "Crear el pedido en Dropi", "Copia los datos, se abre Dropi: toca «Crear nueva orden» y pega.", `<button class="btn CLASE" onclick="pasoPedido('dropi')">Copiar datos y abrir Dropi</button>`)}
+          ${paso(2, "Poner la guía cuando salga", "Cuando Dropi te dé el número de guía, pégalo aquí. Se le avisa al cliente.", `<input id="guia-rapida" placeholder="Número de guía" value="${esc(o.guia || "")}"><button class="btn azul" onclick="pasoPedido('enviado')">Ya salió · avisar al cliente</button>`).replace("2.", "3.")}
+          ${paso(4, "Marcar como entregado", "Cuando el cliente lo reciba. Se le pide una opinión por WhatsApp.", `<button class="btn azul" onclick="pasoPedido('entregado')">Ya lo recibió</button>`)}
+          ${["pendiente", "confirmado"].includes(o.estado) ? `<button class="enlace" style="color:var(--oferta);justify-self:start" onclick="pasoPedido('cancelar')">Cancelar este pedido</button>` : ""}
+        </div>
         <div class="tarjeta">${detallePedido(o)}
           <p class="seccion-form">Cliente</p>
           <p><b style="color:var(--tinta)">${esc(o.nombre)}</b> · ${esc(o.celular)}${o.email ? " · " + esc(o.email) : ""}<br>${esc(o.direccion)}, ${esc(o.ciudad)}, ${esc(o.region)} · ${esc(PAISES[o.pais]?.nombre || o.pais)}${o.referencia ? `<br><small style="color:var(--suave)">Ref: ${esc(o.referencia)}</small>` : ""}${o.notas ? `<br><small>📝 ${esc(o.notas)}</small>` : ""}</p>
-          <p class="seccion-form">Para cargar en Dropi</p>
-          <pre style="background:var(--fondo);border-radius:10px;padding:.8rem;font-size:.82rem;white-space:pre-wrap">${esc(dropi)}</pre>
-          <button class="btn claro" style="margin-top:.6rem" onclick="navigator.clipboard.writeText(window._dropi).then(()=>aviso('Copiado'))">Copiar datos</button>
-        </div>
-        <div class="lista">
-          <form class="tarjeta lista" onsubmit="actualizarPedido(event,${o.id})"><b style="color:var(--tinta)">Actualizar pedido</b>
+          <details style="margin-top:1rem"><summary style="cursor:pointer;color:var(--suave);font-size:.88rem">Editar a mano</summary>
+          <form class="lista" style="margin-top:.8rem" onsubmit="actualizarPedido(event,${o.id})">
             <label>Estado<select name="estado">${Object.entries(ESTADOS).map(([k, v]) => `<option value="${k}"${o.estado === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>
-            <label>Transportadora<input name="transportadora" value="${esc(o.transportadora || "")}" placeholder="${esc(PAISES[o.pais]?.transportadoras.split(",")[0] || "")}"></label>
+            <label>Transportadora<input name="transportadora" value="${esc(o.transportadora || "")}"></label>
             <label>Número de guía<input name="guia" value="${esc(o.guia || "")}"></label>
             <label>Notas internas (solo tú las ves)<textarea name="nota_interna" rows="2">${esc(o.nota_interna || "")}</textarea></label>
-            <button class="btn azul">Guardar</button></form>
-          <div class="tarjeta lista"><b style="color:var(--tinta)">Escribir al cliente</b>
-            <a class="btn wa" target="_blank" href="${waLink(msgs.confirmar, tel)}">Confirmar pedido</a>
-            <a class="btn claro" target="_blank" href="${waLink(msgs.enviado, tel)}">Avisar que salió</a>
-            <a class="btn claro" target="_blank" href="${waLink(msgs.entregado, tel)}">Pedir opinión</a></div>
+            <button class="btn claro">Guardar</button></form></details>
         </div></div>`);
   }
   const filtro = q.get("estado") || "";
@@ -692,6 +690,32 @@ paginas["admin"] = async (partes, q) => {
 const marcoAdmin = (sec, html) => `<div class="contenedor pagina">
   <div class="migas"><a href="#/">Inicio</a> / Panel de la tienda</div><h1>Panel de la tienda</h1><p class="sub">Solo tú puedes ver esta página.</p>
   <div class="cuenta"><div class="menu-cuenta"><a href="#/admin" class="${sec === "pedidos" ? "on" : ""}">Pedidos</a><a href="#/admin/opiniones" class="${sec === "opiniones" ? "on" : ""}">Opiniones</a><a href="#/cuenta">Mi cuenta</a></div><div>${html}</div></div></div>`;
+async function pasoPedido(accion) {
+  const { id, tel, o } = window._ped, nom = o.nombre.split(" ")[0];
+  const abrir = (t) => window.open(waLink(t, tel), "_blank");
+  let cambio = null;
+  if (accion === "confirmar") {
+    abrir(`Hola ${nom} 👋 Te escribimos de ${TIENDA.nombre} por tu pedido ${o.numero}:\n${(o.items || []).map(i => `• ${i.cantidad} x ${i.nombre}`).join("\n")}\nTotal a pagar al recibir: ${dinero(o.total, o.pais)}\n📍 ${o.direccion}, ${o.ciudad}\n¿Nos confirmas que los datos están bien para despacharlo? ✨`);
+    cambio = { estado: "confirmado" };
+  } else if (accion === "dropi") {
+    try { await navigator.clipboard.writeText(window._dropi); aviso("Datos copiados"); } catch (e) { prompt("Copia estos datos:", window._dropi); }
+    window.open("https://app.dropi.ec/dashboard/orders", "_blank");
+    return;
+  } else if (accion === "enviado") {
+    const guia = ($("guia-rapida")?.value || "").trim();
+    if (!guia && !confirm("¿Marcar como enviado sin número de guía?")) return;
+    abrir(`¡Hola ${nom}! 🚚 Tu pedido ${o.numero} ya salió.${guia ? " Tu número de guía es " + guia + "." : ""} Recuerda tener listo ${dinero(o.total, o.pais)} en efectivo para el repartidor.`);
+    cambio = { estado: "enviado", guia: guia || null };
+  } else if (accion === "entregado") {
+    abrir(`¡Hola ${nom}! Esperamos que te encante tu pedido ✨ Si puedes, déjanos tu opinión en tu cuenta de ${TIENDA.nombre} o mándanos una foto 💖`);
+    cambio = { estado: "entregado" };
+  } else if (accion === "cancelar") {
+    if (!confirm("¿Cancelar el pedido " + o.numero + "?")) return;
+    cambio = { estado: "cancelado" };
+  }
+  const { error } = await sb.from("pedidos").update(cambio).eq("id", id);
+  aviso(error ? "No se pudo guardar" : "Listo"); if (!error) render();
+}
 async function actualizarPedido(e, id) {
   e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
   const { error } = await sb.from("pedidos").update({ estado: d.estado, guia: d.guia.trim() || null, transportadora: d.transportadora.trim() || null, nota_interna: d.nota_interna.trim() || null }).eq("id", id);

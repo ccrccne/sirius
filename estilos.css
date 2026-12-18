@@ -309,3 +309,7 @@ main{min-height:60vh}
 }
 a.hero-foto{display:block}
 .toast{opacity:0;pointer-events:none}.toast.on{opacity:1}
+.paso-admin{opacity:.55}
+.paso-admin.actual{opacity:1;border-color:var(--acento);box-shadow:0 0 0 3px #b05c7622}
+.paso-admin.hecho{opacity:.8}
+.paso-admin small{display:block}
