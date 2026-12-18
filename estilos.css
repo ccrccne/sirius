@@ -152,7 +152,7 @@ form{display:grid;gap:.8rem}
 label{font-size:.85rem;font-weight:600;color:var(--tinta);display:grid;gap:.35rem}
 input,select,textarea{width:100%;font:inherit;font-size:.95rem;padding:.7rem .85rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--tinta);transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acento);box-shadow:0 0 0 3px #b05c7622}
-.nota{font-size:.8rem;color:var(--suave);text-align:center;display:flex;gap:.4rem;justify-content:center;align-items:center}
+.nota{font-size:.8rem;color:var(--suave);text-align:center;display:block}
 .vacio{text-align:center;padding:3rem 1rem;color:var(--suave)}
 .vacio svg{color:#cbd5e1;margin-bottom:.8rem}
 .detalle .foto{position:relative;aspect-ratio:1/1;border-radius:var(--radio);overflow:hidden;border:1px solid var(--linea)}
