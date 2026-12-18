@@ -49,11 +49,19 @@ const PAISES = {
 //    Si un producto no se vende en un país, no le pongas precio ahí.
 //  - dropi: el ID del producto en Dropi (para crear el pedido rápido)
 // ------------------------------------------------------------
+// Categorías de la tienda (el id se usa en "categoria" de cada producto)
+const CATEGORIAS = [
+  { id: "proyectores", nombre: "Proyectores" },
+  { id: "lamparas", nombre: "Lámparas" },
+  { id: "luces", nombre: "Luces LED" },
+];
+
 const PRODUCTOS = [
   {
     id: "proyector-astronauta",
     dropi: { ec: "143649" },        // ALTA HUB · cuesta $11,00
     nombre: "Proyector Astronauta Galaxia",
+    categoria: "proyectores",
     precio: { ec: 29.99 },
     antes:  { ec: 39.99 },
     fotos: ["fotos/astronauta-1.jpg", "fotos/astronauta-2.jpg", "fotos/astronauta-3.jpg", "fotos/astronauta-4.jpg", "fotos/astronauta-5.jpg"],
@@ -65,6 +73,7 @@ const PRODUCTOS = [
     id: "lampara-luna",
     dropi: { ec: "19861" },         // ALTA HUB · cuesta $6,25
     nombre: "Lámpara Luna 3D de Cristal",
+    categoria: "lamparas",
     precio: { ec: 22.99 },
     antes:  { ec: 29.99 },
     fotos: ["fotos/luna-1.jpg", "fotos/luna-2.jpg", "fotos/luna-3.jpg", "fotos/luna-4.jpg", "fotos/luna-5.jpg"],
@@ -75,6 +84,7 @@ const PRODUCTOS = [
     id: "luces-led",
     dropi: { ec: "144318" },        // AVENTIS FAST · cuesta $8,00
     nombre: "Tira de Luces LED RGB",
+    categoria: "luces",
     precio: { ec: 19.99 },
     antes:  { ec: 26.99 },
     fotos: ["fotos/luces-1.jpg", "fotos/luces-2.jpg", "fotos/luces-3.jpg"],
@@ -84,7 +94,8 @@ const PRODUCTOS = [
 ];
 
 // Opiniones de clientes: pon SOLO opiniones reales (por ejemplo, las que te manden por WhatsApp).
-// Mientras esté vacío, la sección no aparece en la tienda.
+// También se muestran las que dejan los clientes desde su cuenta y tú apruebas en el panel.
+// Mientras no haya ninguna, la sección no aparece en la tienda.
 // Ejemplo: { nombre: "María G.", ciudad: "Quito", estrellas: 5, texto: "Llegó rapidísimo y es hermoso." },
 const RESENAS = [
 ];
