@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda</title>
+<meta name="description" content="Iluminación y decoración para tu espacio. Pago contra entrega y envíos a domicilio.">
+<link rel="icon" href="favicon.png">
+<meta property="og:image" content="logo-sirius-transparente.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tinta:#121015; --texto:#334155; --suave:#64748b; --linea:#e2e8f0; --fondo:#f8fafc;
+    --acento:#b05c76; --acento-osc:#934760; --cielo:#fbeaf0; --ok:#16a34a; --wa:#25d366; --oferta:#dc2626;
+    --radio:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:68px}
+  body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--texto);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{color:var(--tinta);letter-spacing:-.02em;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  svg{flex:none}
+  .contenedor{max-width:1180px;margin:auto;padding:0 1.25rem}
+
+  .anuncio{background:var(--tinta);color:#e2e8f0;font-size:.8rem;font-weight:500;text-align:center;padding:.55rem 1rem;letter-spacing:.01em}
+  .anuncio b{color:#fff}
+
+  header{position:sticky;top:0;z-index:5;background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+  header .contenedor{display:flex;align-items:center;gap:2rem;height:68px}
+  .logo{white-space:nowrap;font-weight:800;font-size:1.2rem;color:var(--tinta);display:flex;align-items:center;gap:.5rem;letter-spacing:-.03em}
+  .logo-img{width:40px;height:auto;display:block}
+  nav{display:flex;gap:1.75rem;font-size:.92rem;font-weight:500;color:var(--suave);margin-right:auto}
+  nav a:hover{color:var(--tinta)}
+  .icono-btn{position:relative;display:flex;align-items:center;gap:.5rem;background:none;border:1px solid var(--linea);border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.9rem;font-weight:600;color:var(--tinta);cursor:pointer}
+  .icono-btn:hover{border-color:#cbd5e1}
+  .burbuja{background:var(--acento);color:#fff;font-size:.72rem;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
+
+  .hero{background:radial-gradient(1200px 500px at 80% -10%,#fbe1ea 0%,transparent 60%),var(--fondo);border-bottom:1px solid var(--linea)}
+  .hero .contenedor{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding-top:4.5rem;padding-bottom:4.5rem}
+  .etiqueta{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:.35rem .8rem;font-size:.8rem;font-weight:600;color:var(--tinta)}
+  .etiqueta .punto{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px #16a34a22}
+  .hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800;margin:1.1rem 0 1rem}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#d98aa2,var(--acento));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{font-size:1.1rem;max-width:520px;color:var(--suave)}
+  .acciones{display:flex;gap:.75rem;margin:1.8rem 0 1.5rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--tinta);color:#fff;border:0;border-radius:12px;padding:.9rem 1.4rem;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;transition:background .15s,transform .15s}
+  .btn:hover{background:#1e293b}
+  .btn:active{transform:scale(.98)}
+  .btn.claro{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+  .btn.claro:hover{background:var(--fondo)}
+  .btn.azul{background:var(--acento)} .btn.azul:hover{background:var(--acento-osc)}
+  .btn.wa{background:var(--wa);color:#fff} .btn.wa:hover{background:#1fb855}
+  .btn.ancho{width:100%}
+  .mini-confianza{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.85rem;color:var(--suave)}
+  .mini-confianza span{display:flex;align-items:center;gap:.4rem}
+  .hero-foto{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a2530,#0a0809 70%);box-shadow:0 30px 60px -20px #b05c7655;cursor:pointer}
+  .hero-foto img{width:100%;height:100%;object-fit:cover}
+  .hero-foto .placa{position:absolute;left:1rem;right:1rem;bottom:1rem;background:#ffffffee;backdrop-filter:blur(8px);border-radius:14px;padding:.85rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .placa b{color:var(--tinta);font-size:.95rem;display:block}
+  .placa small{color:var(--suave);font-size:.8rem}
+
+  .confianza{border-bottom:1px solid var(--linea)}
+  .confianza .contenedor{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding-top:2rem;padding-bottom:2rem}
+  .confianza div{display:flex;gap:.8rem;align-items:flex-start}
+  .confianza .ic{width:40px;height:40px;border-radius:10px;background:var(--cielo);color:var(--acento);display:grid;place-items:center;flex:none}
+  .confianza b{display:block;color:var(--tinta);font-size:.92rem}
+  .confianza small{color:var(--suave);font-size:.82rem}
+
+  section.bloque{padding:5rem 0}
+  .titulo{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+  .titulo h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
+  .titulo p{color:var(--suave);margin-top:.35rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem}
+  .card{display:flex;flex-direction:column;cursor:pointer}
+  .card .foto{position:relative;aspect-ratio:1/1;border-radius:var(--radio);overflow:hidden;background:var(--fondo);border:1px solid var(--linea)}
+  .foto img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .card:hover .foto img,.card:hover .vacia svg{transform:scale(1.04)}
+  .vacia{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(160deg,#faf5f7,#fbeaf0)}
+  .vacia svg{transition:transform .4s;color:#e7b6c5}
+  .insignia{position:absolute;top:.75rem;left:.75rem;background:var(--oferta);color:#fff;font-size:.75rem;font-weight:700;padding:.25rem .55rem;border-radius:6px}
+  .insignia.top{background:var(--tinta);left:auto;right:.75rem}
+  .rapido{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;opacity:0;transform:translateY(6px);transition:.2s}
+  .card:hover .rapido{opacity:1;transform:none}
+  .card .info{padding:.9rem .15rem 0}
+  .card h3{font-size:1rem;font-weight:600}
+  .card .res{font-size:.85rem;color:var(--suave);margin:.15rem 0 .45rem}
+  .precio{display:flex;align-items:baseline;gap:.5rem;font-weight:700;color:var(--tinta);font-size:1.1rem}
+  .precio s{color:var(--suave);font-weight:400;font-size:.88rem}
+  .precio .ahorro{color:var(--oferta);font-size:.8rem;font-weight:600}
+  .cod{font-size:.78rem;color:var(--ok);font-weight:600;margin-top:.3rem;display:flex;gap:.3rem;align-items:center}
+
+  .gris{background:var(--fondo);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;counter-reset:paso}
+  .paso{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:1.6rem}
+  .paso .num{font-size:.8rem;font-weight:700;color:var(--acento);letter-spacing:.08em}
+  .paso h3{font-size:1.1rem;margin:.5rem 0 .35rem}
+  .paso p{font-size:.92rem;color:var(--suave)}
+
+  .garantia{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .garantia ul{list-style:none;display:grid;gap:1rem;margin-top:1.5rem}
+  .garantia li{display:flex;gap:.75rem}
+  .garantia li b{color:var(--tinta);display:block}
+  .garantia li span{color:var(--suave);font-size:.92rem}
+  .check{width:24px;height:24px;border-radius:50%;background:#dcfce7;color:var(--ok);display:grid;place-items:center;flex:none;margin-top:2px}
+  .caja-pago{background:linear-gradient(160deg,#0a0809,#3a2530);color:#cbd5e1;border-radius:22px;padding:2.2rem}
+  .caja-pago h3{color:#fff;font-size:1.5rem;margin-bottom:.6rem}
+  .caja-pago .monto{display:flex;justify-content:space-between;border-top:1px solid #ffffff22;margin-top:1.4rem;padding-top:1.2rem;font-size:.92rem}
+  .caja-pago .monto b{color:#fff}
+
+  .resenas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+  .resena{border:1px solid var(--linea);border-radius:var(--radio);padding:1.4rem}
+  .estrellas{color:#f59e0b;letter-spacing:2px;font-size:.95rem}
+  .resena p{margin:.6rem 0 .9rem;color:var(--texto)}
+  .resena small{color:var(--suave)}
+
+  .faq{max-width:780px}
+  details{border-bottom:1px solid var(--linea);padding:1.15rem 0}
+  summary{font-weight:600;color:var(--tinta);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.3rem;font-weight:400;color:var(--suave);line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{color:var(--suave);margin-top:.6rem;padding-right:2rem}
+
+  footer{background:var(--tinta);color:#94a3b8;font-size:.9rem}
+  footer .contenedor{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;padding-top:3.5rem;padding-bottom:2.5rem}
+  footer .logo{color:#fff;margin-bottom:.8rem}
+  .caja-modal .logo-img{width:64px;height:64px}
+  footer h4{color:#fff;font-size:.9rem;margin-bottom:.8rem}
+  footer li{list-style:none;margin-bottom:.45rem}
+  footer a:hover{color:#fff}
+  .legal{border-top:1px solid #1e293b;text-align:center;padding:1.25rem;font-size:.8rem}
+
+  .wa-flotante{position:fixed;right:1.25rem;bottom:1.25rem;z-index:4;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 25px -5px #0005;transition:transform .2s}
+  .wa-flotante:hover{transform:scale(1.07)}
+
+  /* panel lateral */
+  .velo{position:fixed;inset:0;background:#0f172a66;backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+  .velo.on{opacity:1;pointer-events:auto}
+  .panel{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#fff;z-index:11;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px -20px #0003}
+  .panel.on{transform:none}
+  .panel .cab{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.4rem;border-bottom:1px solid var(--linea)}
+  .panel .cab b{color:var(--tinta);font-size:1.05rem}
+  .cerrar{background:none;border:0;cursor:pointer;color:var(--suave);padding:.3rem;border-radius:8px;display:grid}
+  .cerrar:hover{background:var(--fondo);color:var(--tinta)}
+  .panel .cuerpo{padding:1.4rem;overflow:auto;flex:1}
+  .item{display:flex;gap:.9rem;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--linea)}
+  .item .mini{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:none;border:1px solid var(--linea)}
+  .item .mini .vacia svg{width:28px;height:28px}
+  .item .mini img{width:100%;height:100%;object-fit:cover}
+  .item .n{flex:1;font-size:.9rem;font-weight:600;color:var(--tinta)}
+  .item .n span{display:block;font-weight:500;color:var(--suave);font-size:.85rem}
+  .cant{display:flex;align-items:center;border:1px solid var(--linea);border-radius:8px}
+  .cant button{width:30px;height:30px;border:0;background:none;cursor:pointer;font-size:1rem;color:var(--tinta)}
+  .cant span{min-width:22px;text-align:center;font-size:.9rem;font-weight:600}
+  .resumen{background:var(--fondo);border-radius:12px;padding:1rem 1.1rem;margin:1.2rem 0;font-size:.9rem}
+  .resumen div{display:flex;justify-content:space-between;padding:.2rem 0}
+  .resumen .tot{border-top:1px solid var(--linea);margin-top:.5rem;padding-top:.6rem;font-weight:700;color:var(--tinta);font-size:1rem}
+  .seccion-form{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--suave);text-transform:uppercase;margin:1.2rem 0 .7rem}
+  form{display:grid;gap:.8rem}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  label{font-size:.85rem;font-weight:600;color:var(--tinta);display:grid;gap:.35rem}
+  input,select,textarea{width:100%;font:inherit;font-size:.95rem;padding:.7rem .85rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--tinta);transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acento);box-shadow:0 0 0 3px #b05c7622}
+  .nota{font-size:.8rem;color:var(--suave);text-align:center;display:flex;gap:.4rem;justify-content:center;align-items:center}
+  .vacio{text-align:center;padding:3rem 1rem;color:var(--suave)}
+  .vacio svg{color:#cbd5e1;margin-bottom:.8rem}
+  .detalle .foto{position:relative;aspect-ratio:1/1;border-radius:var(--radio);overflow:hidden;border:1px solid var(--linea)}
+  .miniaturas{display:flex;gap:.5rem;margin-top:.6rem}
+  .miniaturas img{width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid var(--linea)}
+  .detalle h3{font-size:1.35rem;margin:1.2rem 0 .4rem}
+  .detalle .precio{font-size:1.4rem;margin:.6rem 0 1rem}
+  .detalle ul{list-style:none;display:grid;gap:.5rem;margin:1rem 0 1.4rem}
+  .detalle li{display:flex;gap:.6rem;align-items:center;font-size:.93rem}
+  .beneficios{display:grid;gap:.6rem;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--linea);font-size:.87rem;color:var(--suave)}
+  .beneficios div{display:flex;gap:.6rem;align-items:center}
+
+  .toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,150%);background:var(--tinta);color:#fff;padding:.8rem 1.2rem;border-radius:12px;font-size:.9rem;font-weight:500;z-index:20;transition:transform .3s;display:flex;gap:.5rem;align-items:center}
+  .toast.on{transform:translate(-50%,0)}
+
+  .pais-btn{gap:.4rem}
+  .pais-btn + .icono-btn{margin-left:.5rem}
+  .bandera{flex:none;border-radius:3px;box-shadow:0 0 0 1px #0000001a}
+  .modal-pais{position:fixed;inset:0;z-index:30;background:#0f172a99;backdrop-filter:blur(4px);display:none;place-items:center;padding:1.25rem}
+  .modal-pais.on{display:grid}
+  .caja-modal{position:relative;background:#fff;border-radius:22px;padding:2rem 1.6rem 1.6rem;width:min(440px,100%);text-align:center;box-shadow:0 30px 60px -15px #0006}
+  .caja-modal .cerrar{position:absolute;top:.9rem;right:.9rem}
+  .caja-modal h2{font-size:1.5rem;margin:1.1rem 0 .4rem}
+  .caja-modal>p{color:var(--suave);font-size:.93rem;margin-bottom:1.3rem}
+  #paises{display:grid;gap:.7rem}
+  .opcion-pais{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:.95rem 1.1rem;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+  .opcion-pais:hover{border-color:var(--acento);background:#fdf7f9}
+  .opcion-pais.activa{border-color:var(--acento);box-shadow:0 0 0 3px #b05c7622}
+  .opcion-pais b{display:block;color:var(--tinta);font-size:1.02rem}
+  .opcion-pais small{color:var(--suave);font-size:.83rem}
+
+  @media (max-width:860px){
+    nav{display:none}
+    .pais-btn{margin-left:auto}
+    header .contenedor{gap:.5rem}
+    .hero .contenedor,.garantia{grid-template-columns:1fr}
+    .hero .contenedor{padding-top:2.5rem;padding-bottom:3rem;gap:2rem}
+    .confianza .contenedor{grid-template-columns:1fr 1fr}
+    .pasos{grid-template-columns:1fr}
+    footer .contenedor{grid-template-columns:1fr}
+    section.bloque{padding:3.5rem 0}
+    .rapido{display:none}
+    .hero-foto{aspect-ratio:4/3}
+  }
+  @media (max-width:480px){ .txt-carrito,.txt-pais{display:none} .icono-btn{padding:.5rem .7rem} }
+  @media (max-width:420px){ .confianza .contenedor{grid-template-columns:1fr} .fila{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="anuncio" id="anuncio"></div>
+
+<header>
+  <div class="contenedor">
+    <a href="#" class="logo"><img class="logo-img" src="logo.png" alt=""><span class="nombre-tienda"></span></a>
+    <nav><a href="#productos">Productos</a><a href="#como-comprar">Cómo comprar</a><a href="#preguntas">Preguntas</a></nav>
+    <button class="icono-btn pais-btn" id="btn-pais" onclick="elegirPais(true)" aria-label="Cambiar de país"></button>
+    <button class="icono-btn" onclick="abrir('carrito')" aria-label="Abrir carrito">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg>
+      <span class="txt-carrito">Carrito</span> <span class="burbuja" id="contador">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="contenedor">
+    <div>
+      <span class="etiqueta"><span class="punto"></span>Envíos a todo <span class="pais-nombre"></span></span>
+      <h1 id="titular"></h1>
+      <p class="sub" id="lema"></p>
+      <div class="acciones">
+        <a class="btn azul" href="#productos">Ver productos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn claro" href="#como-comprar">Cómo funciona</a>
+      </div>
+      <div class="mini-confianza">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Pagas al recibir</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Sin tarjeta</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Atención por WhatsApp</span>
+      </div>
+    </div>
+    <div class="hero-foto" id="hero-foto"></div>
+  </div>
+</section>
+
+<section class="confianza">
+  <div class="contenedor">
+    <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span><p><b>Pago contra entrega</b><small>Pagas en efectivo al recibir</small></p></div>
+    <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><p><b id="t-envio"></b><small id="t-entrega"></small></p></div>
+    <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><p><b>Compra segura</b><small>No pagas nada por adelantado</small></p></div>
+    <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.4L3 21l2.1-5.7A8.5 8.5 0 1121 11.5z"/></svg></span><p><b>Soporte por WhatsApp</b><small>Te ayudamos antes y después</small></p></div>
+  </div>
+</section>
+
+<section class="bloque" id="productos">
+  <div class="contenedor">
+    <div class="titulo"><div><h2>Productos</h2><p>Seleccionados para transformar tu espacio.</p></div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="bloque gris" id="como-comprar">
+  <div class="contenedor">
+    <div class="titulo"><div><h2>Comprar es fácil</h2><p>Sin tarjetas, sin transferencias, sin riesgos.</p></div></div>
+    <div class="pasos">
+      <div class="paso"><span class="num">PASO 1</span><h3>Elige tu producto</h3><p>Agrégalo al carrito y completa tus datos de entrega en menos de un minuto.</p></div>
+      <div class="paso"><span class="num">PASO 2</span><h3>Confirmamos tu pedido</h3><p>Te escribimos por WhatsApp para confirmar la dirección y lo despachamos.</p></div>
+      <div class="paso"><span class="num">PASO 3</span><h3>Pagas al recibir</h3><p>El repartidor te entrega el paquete en tu puerta y pagas en efectivo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque">
+  <div class="contenedor garantia">
+    <div>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Compra con total tranquilidad</h2>
+      <ul>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><p><b>No pagas nada por adelantado</b><span>Solo pagas cuando el producto está en tus manos.</span></p></li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><p><b>Envío con transportadoras reconocidas</b><span>Recibes tu número de guía para seguir tu paquete.</span></p></li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><p><b>Te respondemos personalmente</b><span>Cualquier duda o problema lo resolvemos por WhatsApp.</span></p></li>
+      </ul>
+    </div>
+    <div class="caja-pago">
+      <h3>Pago contra entrega</h3>
+      <p>Haces tu pedido hoy y pagas en efectivo cuando te llega a casa, oficina o donde estés en <span class="pais-nombre"></span>.</p>
+      <div class="monto"><span>Pagas hoy</span><b>$0.00</b></div>
+      <div class="monto"><span>Pagas al recibir</span><b>El precio del producto</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque gris" id="opiniones" hidden>
+  <div class="contenedor">
+    <div class="titulo"><div><h2>Lo que dicen nuestros clientes</h2></div></div>
+    <div class="resenas" id="resenas"></div>
+  </div>
+</section>
+
+<section class="bloque" id="preguntas">
+  <div class="contenedor faq">
+    <div class="titulo"><div><h2>Preguntas frecuentes</h2></div></div>
+    <details><summary>¿De verdad pago cuando me llega?</summary><p>Sí. El repartidor te entrega el paquete y en ese momento pagas en efectivo. No necesitas tarjeta ni hacer transferencias.</p></details>
+    <details><summary>¿A qué ciudades envían?</summary><p id="faq-ciudades"></p></details>
+    <details><summary>¿Cuánto tarda en llegar?</summary><p id="faq-entrega"></p></details>
+    <details><summary>¿Cómo sé que mi pedido fue recibido?</summary><p>Después de enviar tu pedido te escribimos por WhatsApp para confirmarlo y, cuando sale, te pasamos el número de guía.</p></details>
+    <details><summary>¿Qué pasa si el producto llega dañado?</summary><p>Escríbenos por WhatsApp el mismo día con una foto del producto y lo solucionamos.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <div><div class="logo"><img class="logo-img" src="logo-oscuro.png" alt=""><span class="nombre-tienda"></span></div><p id="pie-lema"></p></div>
+    <div><h4>Tienda</h4><ul><li><a href="#productos">Productos</a></li><li><a href="#como-comprar">Cómo comprar</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a id="pie-wa" target="_blank" rel="noopener">WhatsApp</a></li><li>Envíos a todo <span class="pais-nombre"></span></li><li>Pago contra entrega</li></ul></div>
+  </div>
+  <div class="legal">© <span id="anio"></span> <span class="nombre-tienda"></span>. Todos los derechos reservados.</div>
+</footer>
+
+<a class="wa-flotante" id="wa-flotante" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zm8.4-18.2A11.8 11.8 0 001.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0024 12c0-3.2-1.2-6.1-3.6-8.4z"/></svg>
+</a>
+
+<div class="velo" id="velo" onclick="cerrar()"></div>
+<aside class="panel" id="panel" aria-hidden="true">
+  <div class="cab"><b id="panel-titulo"></b>
+    <button class="cerrar" onclick="cerrar()" aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="cuerpo" id="panel-cuerpo"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<div class="modal-pais" id="modal-pais" role="dialog" aria-modal="true" aria-labelledby="titulo-pais">
+  <div class="caja-modal">
+    <button class="cerrar" id="cerrar-pais" onclick="document.getElementById('modal-pais').classList.remove('on')" aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="logo" style="justify-content:center"><img class="logo-img" src="logo.png" alt=""><span class="nombre-tienda"></span></div>
+    <h2 id="titulo-pais">¿Desde dónde compras?</h2>
+    <p>Elige tu país para ver precios en tu moneda y envíos a tu ciudad.</p>
+    <div id="paises"></div>
+  </div>
+</div>
+
+<script src="productos.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>';
+const ESTRELLA = '<svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>';
+const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const escribir = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+// --- país elegido: ?pais=co en el enlace, o el que eligió antes
+const CODIGOS = Object.keys(PAISES);
+const deUrl = new URLSearchParams(location.search).get("pais");
+let pais = CODIGOS.includes(deUrl) ? deUrl : (CODIGOS.includes(leer("pais")) ? leer("pais") : null);
+let carrito = leer("carrito_" + (pais || CODIGOS[0]), {});
+const P = () => PAISES[pais || CODIGOS[0]];
+// Banderas dibujadas (los emojis de bandera no se ven en Windows)
+const BANDERAS = {
+  ec: '<rect width="30" height="10" fill="#FFD100"/><rect y="10" width="30" height="5" fill="#0072CE"/><rect y="15" width="30" height="5" fill="#EF3340"/><ellipse cx="15" cy="10" rx="3" ry="3.6" fill="#7a5a2b" stroke="#FFD100" stroke-width=".8"/>',
+  co: '<rect width="30" height="10" fill="#FCD116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#CE1126"/>',
+};
+const bandera = (k, t = 20) => BANDERAS[k] ? `<svg class="bandera" width="${t * 1.5}" height="${t}" viewBox="0 0 30 20"><clipPath id="r${k}${t}"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#r${k}${t})">${BANDERAS[k]}</g></svg>` : `<span class="bandera">${PAISES[k].bandera}</span>`;
+
+const usd = n => new Intl.NumberFormat(P().moneda === "COP" ? "es-CO" : "es-EC", {
+  style: "currency", currency: P().moneda, currencyDisplay: "narrowSymbol",
+  minimumFractionDigits: P().moneda === "COP" ? 0 : 2, maximumFractionDigits: P().moneda === "COP" ? 0 : 2,
+}).format(n);
+const precio = p => p.precio[pais || CODIGOS[0]];
+const antes = p => (p.antes || {})[pais || CODIGOS[0]];
+const disponibles = () => PRODUCTOS.filter(p => precio(p) != null);
+const waLink = t => "https://wa.me/" + P().whatsapp + "?text=" + encodeURIComponent(t);
+const envioTxt = () => (P().envio ? "Envío a todo " : "Envío gratis a todo ") + P().nombre;
+
+const foto = p => p.fotos.length ? `<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">` : `<div class="vacia">${ESTRELLA}</div>`;
+const descuento = p => antes(p) ? Math.round((1 - precio(p) / antes(p)) * 100) : 0;
+const precioHTML = p => `${usd(precio(p))}${antes(p) ? `<s>${usd(antes(p))}</s><span class="ahorro">Ahorras ${usd(antes(p) - precio(p))}</span>` : ""}`;
+
+// --- todo lo que depende del país
+function pintar() {
+  const c = P();
+  document.title = `${TIENDA.nombre} · Pago contra entrega en ${c.nombre}`;
+  document.querySelectorAll(".nombre-tienda").forEach(e => e.textContent = TIENDA.nombre);
+  document.querySelectorAll(".pais-nombre").forEach(e => e.textContent = c.nombre);
+  $("btn-pais").hidden = CODIGOS.length < 2;
+  $("btn-pais").innerHTML = `${bandera(pais || CODIGOS[0], 14)}<span class="txt-pais">${esc(c.nombre)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>`;
+  $("titular").innerHTML = TIENDA.titular || "Tu espacio, <em>mejor iluminado</em>";
+  $("lema").textContent = $("pie-lema").textContent = TIENDA.lema;
+  $("anuncio").innerHTML = `<b>${envioTxt()}</b> · Pagas en efectivo al recibir`;
+  $("t-envio").textContent = envioTxt();
+  $("t-entrega").textContent = "Entrega en " + c.entrega;
+  $("faq-entrega").textContent = `Normalmente ${c.entrega}, según tu ciudad. Te pasamos el número de guía para que sigas tu paquete.`;
+  $("faq-ciudades").textContent = `Enviamos a todo ${c.nombre} con transportadoras como ${c.transportadoras}.`;
+  $("anio").textContent = new Date().getFullYear();
+  $("wa-flotante").href = $("pie-wa").href = waLink("Hola, tengo una consulta sobre " + TIENDA.nombre);
+
+  const lista = disponibles();
+  const dest = lista.find(p => p.destacado) || lista[0];
+  $("hero-foto").innerHTML = dest ? (dest.fotos.length ? `<img src="${esc(dest.fotos[0])}" alt="${esc(dest.nombre)}">` : `<div class="vacia" style="background:none;color:#ffffff55">${ESTRELLA.replace(/64/g, "140")}</div>`) +
+    `<div class="placa"><div><small>Destacado</small><b>${esc(dest.nombre)}</b></div><span class="precio" style="font-size:1.05rem">${usd(precio(dest))}</span></div>` : "";
+  $("hero-foto").onclick = dest ? () => abrir("producto", dest.id) : null;
+
+  $("grid").innerHTML = lista.length ? lista.map(p => `
+    <article class="card" onclick="abrir('producto','${p.id}')">
+      <div class="foto">${foto(p)}
+        ${descuento(p) ? `<span class="insignia">-${descuento(p)}%</span>` : ""}
+        ${p.destacado ? `<span class="insignia top">Destacado</span>` : ""}
+        <button class="btn rapido" onclick="event.stopPropagation();agregar('${p.id}')">Agregar al carrito</button>
+      </div>
+      <div class="info">
+        <h3>${esc(p.nombre)}</h3>
+        <p class="res">${esc(p.resumen)}</p>
+        <div class="precio">${precioHTML(p)}</div>
+        <div class="cod">${CHECK}Pago contra entrega</div>
+      </div>
+    </article>`).join("") : `<p class="vacio">Pronto tendremos productos para ${esc(c.nombre)}.</p>`;
+  guardar();
+}
+
+// --- selector de país (estilo Mercado Libre)
+function elegirPais(mostrarCerrar) {
+  $("paises").innerHTML = CODIGOS.map(k => `
+    <button class="opcion-pais${k === pais ? " activa" : ""}" onclick="cambiarPais('${k}')">
+      ${bandera(k, 26)}<span><b>${esc(PAISES[k].nombre)}</b><small>Precios en ${PAISES[k].moneda} · pago contra entrega</small></span>
+    </button>`).join("");
+  $("cerrar-pais").hidden = !mostrarCerrar;
+  $("modal-pais").classList.add("on");
+}
+function cambiarPais(k) {
+  pais = k; escribir("pais", k);
+  carrito = leer("carrito_" + k, {});
+  const u = new URL(location); u.searchParams.set("pais", k); history.replaceState(null, "", u);
+  $("modal-pais").classList.remove("on");
+  cerrar(); pintar();
+}
+
+// --- reseñas (solo si pusiste reseñas reales en productos.js)
+if (typeof RESENAS !== "undefined" && RESENAS.length) {
+  $("opiniones").hidden = false;
+  $("resenas").innerHTML = RESENAS.map(r => `<div class="resena"><div class="estrellas">${"★".repeat(r.estrellas || 5)}</div><p>"${esc(r.texto)}"</p><small><b>${esc(r.nombre)}</b> · ${esc(r.ciudad || "")}</small></div>`).join("");
+}
+
+// --- carrito (uno por país, porque los precios cambian)
+function guardar() {
+  for (const id in carrito) if (!disponibles().some(p => p.id === id)) delete carrito[id];
+  escribir("carrito_" + (pais || CODIGOS[0]), carrito);
+  $("contador").textContent = Object.values(carrito).reduce((a, b) => a + b, 0);
+}
+function aviso(t) { const e = $("toast"); e.innerHTML = CHECK.replace("#16a34a", "#4ade80") + t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), 1800); }
+function agregar(id) { carrito[id] = (carrito[id] || 0) + 1; guardar(); aviso("Agregado al carrito"); abrir("carrito"); }
+function cambiar(id, d) { carrito[id] = (carrito[id] || 0) + d; if (carrito[id] <= 0) delete carrito[id]; guardar(); abrir("carrito"); }
+const lineas = () => Object.entries(carrito).map(([id, c]) => ({ p: disponibles().find(x => x.id === id), c })).filter(l => l.p);
+const subtotal = () => lineas().reduce((a, l) => a + precio(l.p) * l.c, 0);
+const total = () => subtotal() + (lineas().length ? P().envio : 0);
+
+function abrir(que, id) {
+  $("velo").classList.add("on"); $("panel").classList.add("on"); $("panel").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  const cuerpo = $("panel-cuerpo"), c = P();
+  if (que === "producto") {
+    const p = disponibles().find(x => x.id === id);
+    $("panel-titulo").textContent = "Detalles del producto";
+    cuerpo.innerHTML = `<div class="detalle">
+      <div class="foto" id="foto-grande">${foto(p)}${descuento(p) ? `<span class="insignia">-${descuento(p)}%</span>` : ""}</div>
+      ${p.fotos.length > 1 ? `<div class="miniaturas">${p.fotos.map(f => `<img src="${esc(f)}" alt="" onclick="document.querySelector('#foto-grande img').src=this.src">`).join("")}</div>` : ""}
+      <h3>${esc(p.nombre)}</h3>
+      <p style="color:var(--suave)">${esc(p.resumen)}</p>
+      <div class="precio">${precioHTML(p)}</div>
+      <button class="btn azul ancho" onclick="agregar('${p.id}')">Agregar al carrito</button>
+      <ul>${p.puntos.map(x => `<li>${CHECK}${esc(x)}</li>`).join("")}</ul>
+      <div class="beneficios">
+        <div>💵 Pagas en efectivo al recibir</div>
+        <div>🚚 ${envioTxt()} · ${esc(c.entrega)}</div>
+        <div>💬 Confirmamos tu pedido por WhatsApp</div>
+      </div></div>`;
+    cuerpo.scrollTop = 0;
+    return;
+  }
+  const ls = lineas();
+  $("panel-titulo").textContent = "Tu carrito";
+  if (!ls.length) {
+    cuerpo.innerHTML = `<div class="vacio"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg><p>Tu carrito está vacío</p></div><button class="btn claro ancho" onclick="cerrar()">Seguir comprando</button>`;
+    return;
+  }
+  cuerpo.innerHTML = ls.map(({ p, c: n }) => `
+    <div class="item"><div class="mini">${foto(p)}</div>
+      <div class="n">${esc(p.nombre)}<span>${usd(precio(p) * n)}</span></div>
+      <div class="cant"><button onclick="cambiar('${p.id}',-1)" aria-label="Quitar uno">−</button><span>${n}</span><button onclick="cambiar('${p.id}',1)" aria-label="Agregar uno">+</button></div></div>`).join("") + `
+    <div class="resumen">
+      <div><span>Subtotal</span><span>${usd(subtotal())}</span></div>
+      <div><span>Envío</span><span>${c.envio ? usd(c.envio) : "Gratis"}</span></div>
+      <div class="tot"><span>Total a pagar al recibir</span><span>${usd(total())}</span></div>
+    </div>
+    <form onsubmit="pedir(event)">
+      <p class="seccion-form">Datos de entrega · ${esc(c.nombre)}</p>
+      <label>Nombre y apellido<input name="nombre" required autocomplete="name"></label>
+      <label>Celular<input name="celular" required inputmode="tel" pattern="${c.celular.patron}" placeholder="${c.celular.ejemplo}" autocomplete="tel" title="Número celular de ${esc(c.nombre)}, por ejemplo ${c.celular.ejemplo}"></label>
+      <div class="fila">
+        <label>${c.region}<select name="region" required><option value="">Selecciona</option>${c.regiones.map(x => `<option>${x}</option>`).join("")}</select></label>
+        <label>Ciudad<input name="ciudad" required autocomplete="address-level2"></label>
+      </div>
+      <label>Dirección<textarea name="direccion" rows="2" required placeholder="Calle principal, calle secundaria y número" autocomplete="street-address"></textarea></label>
+      <label>Referencia (opcional)<input name="referencia" placeholder="Ej: casa blanca junto a la farmacia"></label>
+      <button class="btn wa ancho" style="margin-top:.4rem">Confirmar pedido por WhatsApp</button>
+      <p class="nota">🔒 No pagas nada ahora. Pagas cuando lo recibes.</p>
+    </form>`;
+}
+function cerrar() {
+  $("velo").classList.remove("on"); $("panel").classList.remove("on"); $("panel").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") { cerrar(); if (pais) $("modal-pais").classList.remove("on"); } });
+
+function pedir(e) {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target)), c = P();
+  const texto = [
+    `🛒 *Nuevo pedido - ${TIENDA.nombre}* ${c.bandera} ${c.nombre}`, "",
+    ...lineas().map(({ p, c: n }) => `• ${n} x ${p.nombre} (${usd(precio(p) * n)})`),
+    c.envio ? `• Envío: ${usd(c.envio)}` : "• Envío: gratis",
+    `*Total a pagar al recibir: ${usd(total())}*`, "",
+    `👤 ${d.nombre}`, `📱 ${d.celular}`, `📍 ${d.direccion}, ${d.ciudad}, ${d.region}, ${c.nombre}`,
+    d.referencia ? `🏠 Referencia: ${d.referencia}` : "",
+  ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n").trim();
+  window.open(waLink(texto), "_blank");
+  carrito = {}; guardar(); cerrar(); aviso("¡Pedido enviado! Te confirmaremos por WhatsApp");
+}
+
+pintar();
+if (!pais) {
+  if (CODIGOS.length > 1) elegirPais(false);
+  else cambiarPais(CODIGOS[0]);
+}
+</script>
+</body>
+</html>
