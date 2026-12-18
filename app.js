@@ -566,7 +566,7 @@ const formAuth = (modo, volver) => `<div class="contenedor pagina"><div class="a
     <label>Contraseña<input name="clave" type="password" required minlength="${modo === "registro" ? 8 : 1}" autocomplete="${modo === "registro" ? "new-password" : "current-password"}"${modo === "registro" ? ' placeholder="Mínimo 8 caracteres"' : ""}></label>
     <div id="msg-auth"></div>
     <button class="btn azul ancho">${modo === "registro" ? "Crear cuenta" : "Iniciar sesión"}</button>
-    ${modo !== "registro" ? `<button type="button" class="enlace" onclick="ir('#/recuperar')" style="justify-self:center">¿Olvidaste tu contraseña?</button>` : `<p class="nota">Al crear tu cuenta aceptas los <a href="#/ayuda/terminos" style="color:var(--acento)">términos</a> y la <a href="#/ayuda/privacidad" style="color:var(--acento)">política de privacidad</a>.</p>`}
+    ${modo !== "registro" ? `<button type="button" class="enlace" onclick="ir('#/recuperar')" style="justify-self:center">¿Olvidaste tu contraseña?</button>` : `<p class="nota" style="display:block;text-align:center">Al crear tu cuenta aceptas los <a href="#/ayuda/terminos" style="color:var(--acento)">términos</a> y la <a href="#/ayuda/privacidad" style="color:var(--acento)">política de privacidad</a>.</p>`}
   </form></div></div>`;
 
 const traducir = m => /Invalid login/i.test(m) ? "Correo o contraseña incorrectos." : /already registered/i.test(m) ? "Ese correo ya tiene una cuenta. Inicia sesión." :
